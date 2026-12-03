@@ -1,45 +1,48 @@
-CARA PAKAI
-==========
-1. Install (sekali saja):
-   - Python 3  (python.org)
-   - ffmpeg    (ffmpeg.org, pastikan bisa dipanggil dari terminal)
-   - pip install numpy opencv-python pillow
+LYRIC CODE — QUICK START
+========================
 
-2. Edit lyrics.py  -> ganti teks dan detik munculnya.
+1. INSTALLATION
+   Install once:
+   - Python 3
+   - FFmpeg (make sure it can be called from the terminal)
+   - Required packages:
+     pip install numpy opencv-python pillow
 
-3. Render (ganti 60 dengan durasi video total dalam detik,
-   sekitar 6 detik setelah baris terakhir mulai):
+2. EDIT LYRICS
+   Open lyrics.py and edit the lyrics text and timing.
 
-       python render.py 60 hasil.mp4
+3. RENDER VIDEO
+   Replace 60 with the total video duration in seconds.
+   Set it to about 6 seconds after the last lyric line starts.
 
-   Hasil: hasil.mp4 (1080x1920, 30fps, tanpa audio).
-   Render 60 detik butuh beberapa menit.
+   python render.py 60 hasil.mp4
 
-4. Buka hasil.mp4 di CapCut / editor lain, lalu tempel lagumu.
+   Output:
+   - 1080x1920
+   - 60 FPS by default
+   - No audio
 
-CATATAN
-- Kalau muncul error font, taruh file font monospace tebal
-  (mis. JetBrains Mono Bold) di folder ini dengan nama font.ttf.
-- Mau lebih kalem? Di render.py kecilkan angka ANG (kemiringan),
-  0.62 (kedalaman zoom out), dan 0.11 (kekuatan hentakan).
+   A 60-second video may take around 8–15 minutes to render.
 
-TIPS SUPAYA HASIL BERSIH (versi perbaikan)
-- Baris ideal <= 38 karakter kode (sekitar 3-6 kata). Kalau lebih panjang,
-  render akan mencetak PERINGATAN dan kamera harus menggeser jauh.
-- Jarak antar baris minimal 3 detik.
-- Mau kamera lebih kalem: di render.py kecilkan angka di daftar ANG,
-  0.62 (zoom out) dan 0.11 (hentakan).
+4. ADD MUSIC
+   Open hasil.mp4 in CapCut or another video editor,
+   then add your song.
 
-VERSI 3: ANTI PATAH-PATAH
-- Default sekarang 60 fps (di render.py: FPS = 60). Gerakan kamera jauh lebih halus.
-- Render 60 detik di 60 fps butuh sekitar 8-15 menit (2x lebih lama dari 30 fps).
-  Kalau mau cepat: ubah FPS = 30 (lebih patah) di baris atas render.py.
-- Jangan ubah SUB (biarkan 1). Nilai >1 bikin bayangan ganda.
-- Saat upload ke TikTok/Reels, jangan kompres ulang; pakai file hasil.mp4 apa adanya.
-
-VERSI 4: BUG TEKS HILANG SUDAH DIPERBAIKI
-- Penyebab: gambar baris aktif terlalu lebar + perspektif 3D membuat baris
-  "terbuang" di ~45% frame. Sekarang gambar dipotong jadi jendela di sekitar
-  kamera dan kekuatan perspektif dibatasi.
-- Pesan INFO soal baris panjang hanya saran, BUKAN error. Baru muncul kalau
-  baris > 55 karakter kode.
+TIPS & NOTES
+============
+- Keep each lyric line at 38 characters or less when possible
+  (around 3–6 words) for cleaner camera movement.
+- A line longer than 55 characters will display an INFO warning.
+  This is only a suggestion, not an error.
+- Keep at least 3 seconds between lyric lines.
+- For smoother camera movement, lower the values in ANG,
+  0.62 (zoom-out depth), and 0.11 (impact strength) in render.py.
+- Keep SUB = 1. Higher values may cause double shadows.
+- If you get a font error, place a bold monospace font
+  (such as JetBrains Mono Bold) in this folder as font.ttf.
+- If you want faster rendering, change FPS = 60 to FPS = 30
+  in render.py. 30 FPS renders faster but may look less smooth.
+- The generated video has no audio. Add your song in CapCut
+  or another video editor.
+- For TikTok/Reels, use the generated hasil.mp4 directly
+  to avoid unnecessary re-compression.
